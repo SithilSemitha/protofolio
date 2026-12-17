@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Project covers — source</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* Each .cover is rendered to a 1600x1000 PNG (800x500 @2x). */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050505;font-family:"Inter Tight",sans-serif;color:#eee;display:flex;flex-direction:column;gap:30px;padding:30px;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .cover{width:800px;height:500px;position:relative;overflow:hidden;border-radius:0;perspective:1400px}
+  .cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
+  .label{position:absolute;left:28px;top:24px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.55);z-index:5}
+  .label b{color:var(--a);font-weight:500}
+  .win{position:absolute;background:#0c0c0f;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;
+       box-shadow:0 50px 90px -20px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.5);transform-style:preserve-3d}
+  .chrome{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.06);background:#111115}
+  .chrome i{width:8px;height:8px;border-radius:50%;background:#2a2a30}
+  .chrome i:nth-child(1){background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+  .chrome .url{margin-left:14px;flex:1;max-width:260px;height:16px;border-radius:6px;background:#1a1a1f;font-size:9px;color:#777;display:flex;align-items:center;padding-left:8px}
+  .float{position:absolute;z-index:6;background:rgba(20,20,24,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 13px;font-size:11px;box-shadow:0 24px 50px -12px rgba(0,0,0,.8)}
+  .muted{color:#8a8a93}.dim{color:#5c5c66}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:9px;padding:3px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+  .acc{color:var(--a)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--a);display:inline-block}
+
+  /* ---------- 004 TechSpace ---------- */
+  .c-tech{--a:#f5d48a;background:radial-gradient(700px 420px at 20% 10%,#4b3a18,#120f09 70%)}
+  .c-tech .win{left:90px;top:70px;width:640px;height:400px;transform:rotateX(10deg) rotateY(-12deg) rotateZ(1deg)}
+  .erp{display:flex;height:calc(100% - 28px)}
+  .erp nav{width:118px;background:#0f0f12;border-right:1px solid rgba(255,255,255,.06);padding:12px 8px;font-size:10px;display:flex;flex-direction:column;gap:3px}
+  .erp nav .brand{font-weight:700;font-size:12px;margin:0 6px 10px;color:var(--a)}
+  .erp nav span{padding:6px 8px;border-radius:6px;color:#888}
+  .erp nav span.on{background:rgba(245,212,138,.12);color:var(--a)}
+  .erp main{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:10px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .kpi div{background:#141418;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:8px}
+  .kpi b{display:block;font-size:15px;margin-top:3px;letter-spacing:-.02em}
+  .kpi em{font-style:normal;font-size:8.5px;color:#6ee7a8}
+  .row2{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;flex:1}
+  .panel{background:#141418;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:9px;display:flex;flex-direction:column}
+  .bars{flex:1;display:flex;align-items:end;gap:6px;padding-top:8px}
+  .bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--a),rgba(245,212,138,.25))}
+  .months{display:flex;justify-content:space-between;font-size:7.5px;color:#555;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:8.5px;margin-top:6px}
+  td{padding:4px 2px;border-top:1px solid rgba(255,255,255,.05);color:#aaa}
+  .st{font-size:7.5px;padding:2px 5px;border-radius:4px}
+  .ok{background:rgba(110,231,168,.12);color:#6ee7a8}.wip{background:rgba(245,212,138,.12);color:var(--a)}
+
+  /* ---------- 006 Board Meeting AI ---------- */
+  .c-board{--a:#8fb3ff;background:radial-gradient(700px 420px at 80% 10%,#22325e,#0c0f18 70%)}
+  .c-board .win{left:70px;top:66px;width:660px;height:400px;transform:rotateX(8deg) rotateY(10deg)}
+  .chat{display:flex;height:calc(100% - 28px);font-size:10px}
+  .chat aside{width:150px;border-right:1px solid rgba(255,255,255,.06);padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#0f0f12}
+  .doc{display:flex;gap:7px;align-items:center;padding:6px;border-radius:6px;color:#999;font-size:9px}
+  .doc.on{background:rgba(143,179,255,.1);color:#cfdcff}
+  .doc i{width:16px;height:20px;border-radius:3px;background:#1d2236;flex:none;border:1px solid rgba(143,179,255,.25)}
+  .chat main{flex:1;display:flex;flex-direction:column;padding:16px 18px;gap:12px}
+  .q{align-self:flex-end;background:#8fb3ff;color:#0b1020;padding:9px 12px;border-radius:12px 12px 3px 12px;max-width:70%;font-weight:500}
+  .a{background:#15161c;border:1px solid rgba(255,255,255,.07);padding:11px 13px;border-radius:12px 12px 12px 3px;max-width:86%;line-height:1.55;color:#ccc}
+  .a b{color:#fff}
+  .cite{display:inline-block;font-size:8px;padding:1px 5px;border-radius:4px;background:rgba(143,179,255,.15);color:#8fb3ff;margin-left:2px}
+  .srcs{display:flex;gap:6px;margin-top:8px}
+  .composer{margin-top:auto;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:7px 8px 7px 12px;color:#666}
+  .wave{margin-left:auto;display:flex;gap:2px;align-items:center;height:16px}
+  .wave i{width:2px;border-radius:2px;background:#8fb3ff}
+  .mic{width:24px;height:24px;border-radius:50%;background:#8fb3ff;display:grid;place-items:center;color:#0b1020;font-size:11px}
+  .pipe{display:flex;align-items:center;gap:6px;font-size:10px}
+  .pipe span{padding:4px 7px;border-radius:6px;background:rgba(143,179,255,.1);color:#cfdcff}
+
+  /* ---------- 005 AI Code Assistant ---------- */
+  .c-code{--a:#c4a6ff;background:radial-gradient(700px 420px at 25% 85%,#3a2760,#0f0c18 70%)}
+  .c-code .win{left:80px;top:62px;width:640px;height:400px;transform:rotateX(9deg) rotateY(-10deg)}
+  .ide{display:flex;height:calc(100% - 28px);font-family:"JetBrains Mono",monospace;font-size:10px}
+  .ide .tree{width:130px;background:#0f0f12;border-right:1px solid rgba(255,255,255,.06);padding:10px;color:#777;line-height:1.9;font-size:9px}
+  .ide .tree .on{color:#e9ddff}
+  .ide .ed{flex:1;display:flex;flex-direction:column}
+  .tabs{display:flex;font-size:9px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .tabs span{padding:7px 12px;color:#666}.tabs span.on{color:#ddd;border-bottom:1px solid var(--a);background:#121216}
+  pre{padding:12px 0;line-height:1.75;color:#c9c9d1;font-family:inherit;flex:1}
+  .ln{display:inline-block;width:30px;text-align:right;color:#3d3d47;margin-right:14px}
+  .k{color:#c4a6ff}.f{color:#7fd1ff}.s{color:#f5d48a}.c{color:#5d5d6a}
+  .ghost{color:rgba(196,166,255,.45);font-style:italic}
+  .cursorline{background:rgba(196,166,255,.06);display:block}
+  .tab-hint{display:inline-block;font-size:8px;padding:1px 5px;border-radius:4px;border:1px solid rgba(196,166,255,.35);color:#c4a6ff;margin-left:8px;font-style:normal}
+  .status{height:20px;display:flex;align-items:center;gap:14px;padding:0 10px;font-size:8.5px;background:#2a1f45;color:#d9c9ff}
+
+  /* ---------- 007 AgriFleet ---------- */
+  .c-agri{--a:#6ee7a8;background:radial-gradient(700px 420px at 75% 80%,#1b4a32,#0b130e 70%)}
+  .c-agri .win{left:70px;top:64px;width:660px;height:400px;transform:rotateX(10deg) rotateY(9deg)}
+  .agri{display:flex;height:calc(100% - 28px)}
+  .map{flex:1;position:relative;background:
+     radial-gradient(circle at 30% 40%,rgba(110,231,168,.08),transparent 40%),
+     repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),
+     repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),#0d1410}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .algo{width:200px;border-left:1px solid rgba(255,255,255,.06);padding:12px;font-size:10px;display:flex;flex-direction:column;gap:8px;background:#0f1211}
+  .algo h5{font-size:11px;font-weight:600}
+  .alg{border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+  .alg.best{border-color:rgba(110,231,168,.45);background:rgba(110,231,168,.06)}
+  .alg .t{display:flex;justify-content:space-between}
+  .meter{height:4px;border-radius:2px;background:#1c2420;overflow:hidden}.meter i{display:block;height:100%;background:var(--a)}
+
+  /* ---------- 001 Financial ---------- */
+  .c-fin{--a:#7fe3f0;background:radial-gradient(700px 420px at 20% 20%,#1b4550,#0a1214 70%)}
+  .c-fin .win{left:110px;top:66px;width:600px;height:400px;transform:rotateX(10deg) rotateY(-11deg)}
+  .fin{padding:14px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr;gap:10px;height:calc(100% - 28px);font-size:10px}
+  .bal{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;padding:12px 14px;border-radius:10px;background:linear-gradient(120deg,#123540,#141418);border:1px solid rgba(127,227,240,.2)}
+  .bal b{font-size:26px;letter-spacing:-.03em;display:block;margin-top:2px}
+  .spark{width:200px;height:44px}
+  .donut{width:110px;height:110px;border-radius:50%;margin:8px auto;background:conic-gradient(#7fe3f0 0 38%,#8fb3ff 0 62%,#c4a6ff 0 80%,#f5d48a 0 100%);mask:radial-gradient(circle,transparent 48%,#000 49%)}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:8.5px;color:#999}
+  .legend i{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:4px}
+  .tx{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);color:#bbb}
+  .tx .neg{color:#ff9b9b}.tx .pos{color:#6ee7a8}
+
+  /* ---------- 003 FOS ME ---------- */
+  .c-fos{--a:#ffb38a;background:radial-gradient(700px 420px at 80% 15%,#56331f,#140e0b 70%)}
+  .arch{position:absolute;left:60px;top:70px;width:680px;height:380px;transform:rotateX(14deg) rotateY(-6deg);transform-style:preserve-3d}
+  .node{position:absolute;background:#121215;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.8);display:flex;align-items:center;gap:8px}
+  .node .ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;background:rgba(255,179,138,.12);color:var(--a)}
+  .node small{display:block;color:#777;font-size:8.5px}
+  .gw{border-color:rgba(255,179,138,.5);background:linear-gradient(135deg,#3a2216,#151214)}
+  .arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+  /* ---------- 002 Pizza Mania ---------- */
+  .c-pizza{--a:#ff8f8f;background:radial-gradient(700px 420px at 50% 20%,#5a2323,#140b0b 70%)}
+  .phone{position:absolute;width:190px;height:390px;border-radius:30px;background:#0c0c0f;border:6px solid #1c1c22;box-shadow:0 50px 80px -20px rgba(0,0,0,.9);overflow:hidden;font-size:10px}
+  .phone .notch{width:70px;height:16px;border-radius:0 0 10px 10px;background:#1c1c22;margin:0 auto}
+  .ph-in{padding:10px 12px;display:flex;flex-direction:column;gap:9px}
+  .pz{display:flex;gap:9px;align-items:center;padding:7px;border-radius:12px;background:#151519}
+  .pz i{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#c0392b 0 9%,transparent 10%),radial-gradient(circle at 62% 58%,#c0392b 0 9%,transparent 10%),radial-gradient(circle at 40% 68%,#3e7a3e 0 6%,transparent 7%),radial-gradient(circle,#f1c27d 0 58%,#c98a3c 60% 70%,transparent 71%)}
+  .pz b{display:block;font-size:10.5px}.pz .pr{margin-left:auto;color:var(--a);font-weight:600}
+  .chips{display:flex;gap:5px}.chips span{font-size:8.5px;padding:4px 8px;border-radius:999px;background:#1a1a1f;color:#aaa}.chips span.on{background:var(--a);color:#200}
+  .mapmini{height:150px;border-radius:12px;position:relative;overflow:hidden;background:
+     linear-gradient(35deg,transparent 46%,rgba(255,255,255,.07) 46% 54%,transparent 54%),
+     linear-gradient(-60deg,transparent 40%,rgba(255,255,255,.06) 40% 46%,transparent 46%),
+     repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 18px),#121418}
+  .pay{border-radius:12px;padding:10px;background:linear-gradient(135deg,#635bff,#3b35b0);color:#fff;font-size:9px}
+  .payb{height:34px;border-radius:12px;background:var(--a);color:#200;font-weight:700;display:grid;place-items:center;font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- 004 TechSpace -->
+<div class="cover c-tech" id="techspace">
+  <div class="label mono"><b>004</b> · TECHSPACE · ERP</div>
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url mono">techspace.erp/dashboard</div></div>
+    <div class="erp">
+      <nav><div class="brand">TechSpace</div><span class="on">▦ Dashboard</span><span>◫ Procurement</span><span>⚙ Production</span><span>☰ Inventory</span><span>◉ HR &amp; Payroll</span><span>$ Finance</span><span>✈ Export Sales</span></nav>
+      <main>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">Overview</b><span class="pill muted">Last 12 months ▾</span></div>
+        <div class="kpi">
+          <div><span class="muted">Export orders</span><b>1,284</b><em>▲ 12.4%</em></div>
+          <div><span class="muted">Revenue</span><b>$2.41M</b><em>▲ 8.1%</em></div>
+          <div><span class="muted">Fabric stock</span><b>18.2k m</b><em style="color:#f5d48a">● reorder 3</em></div>
+          <div><span class="muted">Workforce</span><b>342</b><em>▲ 4</em></div>
+        </div>
+        <div class="row2">
+          <div class="panel"><span class="muted">Monthly export volume</span>
+            <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:88%"></i><i style="height:83%"></i><i style="height:96%"></i></div>
+            <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+          <div class="panel"><span class="muted">Shipments</span>
+            <table><tr><td>PO-2291</td><td>Hamburg</td><td><span class="st ok">Shipped</span></td></tr><tr><td>PO-2288</td><td>Milan</td><td><span class="st wip">Cutting</span></td></tr><tr><td>PO-2285</td><td>Toronto</td><td><span class="st ok">Shipped</span></td></tr><tr><td>PO-2281</td><td>Dubai</td><td><span class="st wip">QC</span></td></tr><tr><td>PO-2277</td><td>Sydney</td><td><span class="st ok">Delivered</span></td></tr></table></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="float" style="right:46px;top:52px;color:#f5d48a;border-color:rgba(245,212,138,.35)">🏆 Best Project of the Year</div>
+  <div class="float" style="left:40px;bottom:40px"><span class="muted">Modules</span><br/><b style="font-size:13px">7 integrated</b> <span class="dim">· PHP · MySQL</span></div>
+</div>
+
+<!-- 006 Board Meeting AI -->
+<div class="cover c-board" id="board-meeting-ai">
+  <div class="label mono"><b>006</b> · BOARD MEETING AI · RAG</div>
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url mono">boardroom.ai/ask</div></div>
+    <div class="chat">
+      <aside><span class="dim mono" style="font-size:8px;letter-spacing:.1em">BOARD PAPERS</span>
+        <div class="doc on"><i></i>Q3 Board Pack.pdf</div><div class="doc"><i></i>Capex Proposal.pdf</div><div class="doc"><i></i>Minutes — Aug.pdf</div><div class="doc"><i></i>Risk Register.xlsx</div>
+        <div style="margin-top:auto" class="pill muted"><span class="dot"></span>214 pages indexed</div></aside>
+      <main>
+        <div class="q">What did the board decide on the Q3 capex budget?</div>
+        <div class="a">The board <b>approved the revised capex budget</b> with a phased release — 60% in Q3 and the rest after the October review <span class="cite">p.12</span>. Two directors asked for a vendor comparison before phase two <span class="cite">p.14</span>.
+          <div class="srcs"><span class="pill muted">📄 Q3 Board Pack · p.12</span><span class="pill muted">📄 Minutes — Aug · p.3</span></div></div>
+        <div class="composer">Ask about any board paper…<div class="wave"><i style="height:5px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i><i style="height:10px"></i></div><span class="mic">🎙</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="float pipe" style="right:40px;top:40px"><span>OCR</span>→<span>Embeddings</span>→<span>PostgreSQL</span>→<span>LLM</span></div>
+</div>
+
+<!-- 005 AI Code Assistant -->
+<div class="cover c-code" id="ai-code-assistant">
+  <div class="label mono"><b>005</b> · AI CODE ASSISTANT · LOCAL LLM</div>
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="ide">
+      <div class="tree"><div>▾ assistant</div><div>&nbsp;&nbsp;▸ indexer</div><div class="on">&nbsp;&nbsp;&nbsp;&nbsp;retrieve.py</div><div>&nbsp;&nbsp;&nbsp;&nbsp;prompts.py</div><div>&nbsp;&nbsp;&nbsp;&nbsp;server.py</div><div>&nbsp;&nbsp;▸ tests</div><div>&nbsp;&nbsp;README.md</div></div>
+      <div class="ed">
+        <div class="tabs"><span class="on">retrieve.py</span><span>prompts.py</span></div>
+<pre><span class="ln">1</span><span class="k">from</span> ollama <span class="k">import</span> Client
+<span class="ln">2</span><span class="k">from</span> .index <span class="k">import</span> CodeIndex
+<span class="ln">3</span>
+<span class="ln">4</span>llm = Client().model(<span class="s">"codellama:7b"</span>)
+<span class="ln">5</span>
+<span class="ln">6</span><span class="k">def</span> <span class="f">suggest</span>(file, cursor):
+<span class="ln">7</span>    <span class="c"># pull the most relevant code from the repo</span>
+<span class="ln">8</span>    ctx = CodeIndex.<span class="f">search</span>(file.around(cursor), k=<span class="s">6</span>)
+<span class="cursorline"><span class="ln">9</span>    prompt = <span class="ghost">build_prompt(ctx, file, cursor)</span><span class="tab-hint">Tab ↹</span></span><span class="ln">10</span>    <span class="ghost">return llm.complete(prompt, max_tokens=256)</span>
+<span class="ln">11</span>
+<span class="ln">12</span><span class="k">def</span> <span class="f">explain</span>(selection):
+<span class="ln">13</span>    <span class="k">return</span> llm.<span class="f">chat</span>(<span class="s">"Explain:"</span>, selection)</pre>
+        <div class="status"><span>● Ollama · codellama:7b</span><span>context: 6 chunks</span><span style="margin-left:auto">0 bytes sent to cloud</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="float" style="right:40px;top:46px"><span class="acc">⚡ 120 ms</span> <span class="muted">local inference</span></div>
+</div>
+
+<!-- 007 AgriFleet -->
+<div class="cover c-agri" id="agrifleet">
+  <div class="label mono"><b>007</b> · AGRIFLEET · ROUTE OPTIMISATION</div>
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url mono">agrifleet/routes</div></div>
+    <div class="agri">
+      <div class="map"><svg viewBox="0 0 440 372">
+        <g stroke="rgba(255,255,255,.08)" stroke-width="1"><line x1="60" y1="300" x2="380" y2="60"/><line x1="90" y1="80" x2="360" y2="310"/></g>
+        <path d="M70 290 L120 210 L95 120 L190 70 L300 95 L365 170 L330 265 L230 310 Z" fill="rgba(110,231,168,.05)" stroke="#6ee7a8" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+        <g font-family="JetBrains Mono" font-size="9" fill="#9fd9b9">
+          <circle cx="70" cy="290" r="8" fill="#6ee7a8"/><text x="58" y="318">DEPOT</text>
+          <g fill="#0d1410" stroke="#6ee7a8" stroke-width="2"><circle cx="120" cy="210" r="6"/><circle cx="95" cy="120" r="6"/><circle cx="190" cy="70" r="7"/><circle cx="300" cy="95" r="6"/><circle cx="365" cy="170" r="8"/><circle cx="330" cy="265" r="6"/><circle cx="230" cy="310" r="6"/></g>
+          <text x="130" y="207">F1 · w2</text><text x="105" y="117">F2</text><text x="200" y="64">F3 · w5</text><text x="310" y="92">F4</text><text x="345" y="196">F5 · w4</text><text x="340" y="262">F6</text><text x="240" y="330">F7</text>
+        </g></svg>
+        <div class="float" style="left:14px;top:12px;padding:7px 10px"><span class="muted">Optimal tour</span> <b class="acc">142.3 km</b></div>
+      </div>
+      <div class="algo"><h5>Algorithm comparison</h5>
+        <div class="alg best"><div class="t"><b>Held-Karp</b><span class="acc">optimal</span></div><div class="t muted"><span>142.3 km</span><span>3.21 s</span></div><div class="meter"><i style="width:100%"></i></div></div>
+        <div class="alg"><div class="t"><b>Genetic Alg.</b><span class="muted">+1.3%</span></div><div class="t muted"><span>144.1 km</span><span>0.42 s</span></div><div class="meter"><i style="width:92%;opacity:.7"></i></div></div>
+        <div class="alg"><div class="t"><b>Nearest Neighbor</b><span class="muted">+11.5%</span></div><div class="t muted"><span>158.7 km</span><span>0.01 s</span></div><div class="meter"><i style="width:70%;opacity:.45"></i></div></div>
+        <span class="dim" style="font-size:8.5px;margin-top:auto">8 farms · weighted selection</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 001 Financial Management System -->
+<div class="cover c-fin" id="financial-management-system">
+  <div class="label mono"><b>001</b> · FINANCIAL MANAGEMENT SYSTEM</div>
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url mono">finance.app/overview</div></div>
+    <div class="fin">
+      <div class="bal"><div><span class="muted">Total balance</span><b>LKR 482,650</b><span class="pill" style="color:#6ee7a8;border-color:rgba(110,231,168,.3)">▲ 6.2% this month</span></div>
+        <svg class="spark" viewBox="0 0 200 44"><path d="M0 36 L20 30 L40 33 L60 22 L80 25 L100 16 L120 20 L140 11 L160 14 L180 6 L200 8" fill="none" stroke="#7fe3f0" stroke-width="2"/><path d="M0 36 L20 30 L40 33 L60 22 L80 25 L100 16 L120 20 L140 11 L160 14 L180 6 L200 8 V44 H0Z" fill="rgba(127,227,240,.12)"/></svg></div>
+      <div class="panel"><span class="muted">Recent transactions</span>
+        <div class="tx" style="margin-top:6px"><span>Salary</span><span class="pos">+ 150,000</span></div><div class="tx"><span>Groceries</span><span class="neg">− 8,420</span></div><div class="tx"><span>Electricity bill</span><span class="neg">− 4,960</span></div><div class="tx"><span>Freelance project</span><span class="pos">+ 45,000</span></div><div class="tx"><span>Transport</span><span class="neg">− 2,300</span></div></div>
+      <div class="panel"><span class="muted">Spending by budget</span><div class="donut"></div>
+        <div class="legend"><span><i style="background:#7fe3f0"></i>Living</span><span><i style="background:#8fb3ff"></i>Bills</span><span><i style="background:#c4a6ff"></i>Travel</span><span><i style="background:#f5d48a"></i>Other</span></div></div>
+    </div>
+  </div>
+  <div class="float" style="right:34px;bottom:40px"><span class="acc">⇄</span> SQLite <span class="dim">↔</span> Oracle <span class="pill" style="margin-left:6px;color:#6ee7a8;border-color:rgba(110,231,168,.3)">synced</span></div>
+</div>
+
+<!-- 003 FOS ME -->
+<div class="cover c-fos" id="fos-me">
+  <div class="label mono"><b>003</b> · FOS ME · MICROSERVICES</div>
+  <div class="arch">
+    <svg viewBox="0 0 680 380"><g fill="none" stroke="rgba(255,179,138,.55)" stroke-width="1.5" stroke-dasharray="5 4">
+      <path d="M150 190 H250"/><path d="M400 190 C440 190 440 60 480 60"/><path d="M400 190 C440 190 440 145 480 145"/><path d="M400 190 C440 190 440 235 480 235"/><path d="M400 190 C440 190 440 320 480 320"/></g></svg>
+    <div class="node" style="left:0;top:160px"><span class="ic">▲</span><div><b>Next.js client</b><small>Web storefront</small></div></div>
+    <div class="node gw" style="left:250px;top:150px;padding:16px 18px"><span class="ic">⇆</span><div><b style="font-size:12px">API Gateway</b><small>routing · auth · rate-limit</small></div></div>
+    <div class="node" style="left:480px;top:36px"><span class="ic">🔒</span><div><b>Auth service</b><small>Spring Boot · JWT</small></div></div>
+    <div class="node" style="left:480px;top:121px"><span class="ic">☰</span><div><b>Menu service</b><small>Spring Boot · MySQL</small></div></div>
+    <div class="node" style="left:480px;top:211px"><span class="ic">🧾</span><div><b>Order service</b><small>Spring Boot · MySQL</small></div></div>
+    <div class="node" style="left:480px;top:296px"><span class="ic">🛵</span><div><b>Delivery service</b><small>live tracking</small></div></div>
+  </div>
+  <div class="float" style="left:40px;bottom:36px;width:210px">
+    <div style="display:flex;justify-content:space-between"><b>Order #A-1042</b><span class="acc">On the way</span></div>
+    <div style="display:flex;gap:4px;margin-top:8px"><span style="flex:1;height:4px;border-radius:2px;background:#ffb38a"></span><span style="flex:1;height:4px;border-radius:2px;background:#ffb38a"></span><span style="flex:1;height:4px;border-radius:2px;background:#ffb38a"></span><span style="flex:1;height:4px;border-radius:2px;background:#333"></span></div>
+    <div class="dim" style="margin-top:6px;font-size:9px">Placed · Cooking · Picked up · Delivered</div></div>
+</div>
+
+<!-- 002 Pizza Mania -->
+<div class="cover c-pizza" id="pizza-mania">
+  <div class="label mono"><b>002</b> · PIZZA MANIA · ANDROID</div>
+  <div class="phone" style="left:200px;top:70px;transform:rotate(-7deg)"><div class="notch"></div>
+    <div class="ph-in"><b style="font-size:15px">Hungry? 🍕</b><div class="chips"><span class="on">Pizza</span><span>Sides</span><span>Drinks</span></div>
+      <div class="pz"><i></i><div><b>Pepperoni Feast</b><span class="muted">Large · 12"</span></div><span class="pr">2,450</span></div>
+      <div class="pz"><i></i><div><b>Chicken BBQ</b><span class="muted">Medium · 9"</span></div><span class="pr">1,980</span></div>
+      <div class="pz"><i></i><div><b>Veggie Supreme</b><span class="muted">Large · 12"</span></div><span class="pr">2,100</span></div>
+      <div class="pz"><i></i><div><b>Cheese Burst</b><span class="muted">Medium · 9"</span></div><span class="pr">1,850</span></div></div></div>
+  <div class="phone" style="left:410px;top:44px;transform:rotate(6deg)"><div class="notch"></div>
+    <div class="ph-in"><b style="font-size:13px">Checkout</b>
+      <div class="mapmini"><svg viewBox="0 0 160 150" style="position:absolute;inset:0;width:100%;height:100%"><path d="M30 120 C60 100 70 60 120 40" stroke="#ff8f8f" stroke-width="3" fill="none" stroke-dasharray="5 4"/><circle cx="30" cy="120" r="6" fill="#ff8f8f"/><circle cx="120" cy="40" r="9" fill="none" stroke="#ff8f8f" stroke-width="2"/><circle cx="120" cy="40" r="4" fill="#ff8f8f"/></svg>
+        <span class="pill" style="position:absolute;left:8px;bottom:8px;background:#0c0c0f">📍 Location detected</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="muted">2 items</span><b>LKR 4,430</b></div>
+      <div class="pay"><b>stripe</b><br/>•••• 4242 · 08/28</div>
+      <div class="payb">Pay now</div></div></div>
+  <div class="float" style="left:46px;top:200px"><span class="muted">Admin</span><br/><b style="font-size:14px">38 orders</b> <span class="dim">today</span></div>
+</div>
+
+</body>
+</html>
