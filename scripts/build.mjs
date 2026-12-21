@@ -9,16 +9,11 @@ import { site } from "../data/site.mjs";
 import { projects } from "../data/projects.mjs";
 import { page, renderHead } from "../templates/layout.mjs";
 import { renderHero } from "../templates/sections/hero.mjs";
+import { renderMarquee } from "../templates/sections/marquee.mjs";
 import { renderAbout } from "../templates/sections/about.mjs";
-import { renderEducation } from "../templates/sections/education.mjs";
-import { renderCertifications } from "../templates/sections/certifications.mjs";
-import { renderStack } from "../templates/sections/stack.mjs";
 import { renderProjects } from "../templates/sections/projects.mjs";
 import { renderExperience } from "../templates/sections/experience.mjs";
-import { renderLeadership } from "../templates/sections/leadership.mjs";
-import { renderPhilosophy } from "../templates/sections/philosophy.mjs";
-import { renderExploring } from "../templates/sections/exploring.mjs";
-import { renderGithub } from "../templates/sections/github.mjs";
+import { renderCertifications } from "../templates/sections/certifications.mjs";
 import { renderContact } from "../templates/sections/contact.mjs";
 import { renderCaseStudy } from "../templates/caseStudy.mjs";
 
@@ -57,19 +52,14 @@ async function buildHome() {
   });
   const body = [
     renderHero(),
+    renderMarquee(),
     renderAbout(),
-    renderEducation(),
-    renderCertifications(),
-    renderStack(),
     renderProjects(),
     renderExperience(),
-    renderLeadership(),
-    renderPhilosophy(),
-    renderExploring(),
-    renderGithub(),
+    renderCertifications(),
     renderContact(),
   ].join("\n");
-  const html = page({ head, body, bodyClass: "has-custom-cursor" });
+  const html = page({ head, body });
   await writeHtml("index.html", html);
 }
 
@@ -92,7 +82,7 @@ async function buildProjectPages() {
       },
     });
     const body = `<article>${renderCaseStudy(p, { prev, next })}</article>`;
-    const html = page({ head, body, bodyClass: "has-custom-cursor" });
+    const html = page({ head, body });
     await writeHtml(`projects/${p.slug}/index.html`, html);
   }
 }
@@ -103,11 +93,12 @@ async function build404() {
     description: "Page not found.",
     path: "/404.html",
   });
-  const body = `<div class="error-page">
-    <p class="eyebrow" style="margin:0">ERROR</p>
-    <div class="error-code mono">404</div>
-    <p style="color:var(--text-1)">This route doesn't exist in the system.</p>
-    <a class="btn btn-fill" href="/">Return Home</a>
+  const body = `<div class="wrap err">
+    <div>
+      <h1>404</h1>
+      <p>This page doesn't exist — it may have moved.</p>
+      <a class="btn btn-p" href="/">Back to home</a>
+    </div>
   </div>`;
   const html = page({ head, body });
   await writeHtml("404.html", html);
@@ -135,7 +126,7 @@ Sitemap: ${new URL("/sitemap.xml", site.url).toString()}
 }
 
 async function buildFavicon() {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#050505"/><text x="50%" y="63%" text-anchor="middle" font-size="46" font-family="monospace" font-weight="700" fill="#B6FF00">S</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#0a0a0b"/><text x="50%" y="63%" text-anchor="middle" font-size="46" font-family="Georgia,serif" font-style="italic" fill="#c6d6ff">S</text></svg>`;
   await writeFile(path.join(ROOT, "favicon.svg"), svg, "utf8");
   console.log("  wrote favicon.svg");
 }

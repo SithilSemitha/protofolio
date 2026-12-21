@@ -1,85 +1,49 @@
 import { icons } from "./icons.mjs";
 
-const sections = [
+const parts = [
   ["problem", "Problem"],
   ["objective", "Objective"],
   ["architecture", "Architecture"],
-  ["stack", "Technology"],
   ["implementation", "Implementation"],
   ["challenges", "Challenges"],
   ["result", "Result"],
-  ["learned", "What I Learned"],
+  ["learned", "What I learned"],
 ];
 
-export function renderCaseStudy(project, { prev, next }) {
-  return `<div class="case-hero">
-    <a class="case-back mono" href="/#work">${icons.arrowRight.replace("M5 12h14M13 6l6 6-6 6", "M19 12H5M11 18l-6-6 6-6")}BACK TO WORK</a>
-    <p class="eyebrow">${project.id} / SELECTED WORK</p>
-    <h1 class="case-title">${project.title}</h1>
-    ${project.badge ? `<div class="project-award mono">${icons.star}${project.badge}</div>` : ""}
-    <p class="case-summary">${project.summary}</p>
-    <dl class="case-meta-row">
-      <div><dt>Category</dt><dd>${project.category}</dd></div>
-      <div><dt>Stack</dt><dd>${project.stack.join(", ")}</dd></div>
-      <div><dt>Repository</dt><dd>${
-        project.repo
-          ? `<a href="${project.repo}" target="_blank" rel="noopener" style="color:var(--lime)">${project.repoFrontend ? "Backend" : "View Source"} →</a>${
-              project.repoFrontend
-                ? ` &nbsp;<a href="${project.repoFrontend}" target="_blank" rel="noopener" style="color:var(--lime)">Frontend →</a>`
-                : ""
-            }`
-          : "Private"
-      }</dd></div>
-    </dl>
-  </div>
-  <div class="case-body">
-    <nav class="case-toc" aria-label="Case study sections">
-      ${sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}
-    </nav>
-    <div>
-      <div class="case-section" id="problem">
-        <h2>Problem</h2>
-        <p>${project.problem}</p>
-      </div>
-      <div class="case-section" id="objective">
-        <h2>Objective</h2>
-        <p>${project.objective}</p>
-      </div>
-      <div class="case-section" id="architecture">
-        <h2>Architecture</h2>
-        <div class="arch-diagram" role="img" aria-label="Architecture: ${project.architecture.join(" leads to ")}">
-          ${project.architecture
-            .map((node, i) => `${i > 0 ? `<div class="arch-arrow" aria-hidden="true">↓</div>` : ""}<div class="arch-node">${node}</div>`)
-            .join("")}
-        </div>
-        <p class="arch-note">${project.architectureNote}</p>
-      </div>
-      <div class="case-section" id="stack">
-        <h2>Technology</h2>
-        <div class="project-tech">
-          ${project.stack.map((s) => `<span class="tech-chip mono">${s}</span>`).join("")}
-        </div>
-      </div>
-      <div class="case-section" id="implementation">
-        <h2>Implementation</h2>
-        <p>${project.implementation}</p>
-      </div>
-      <div class="case-section" id="challenges">
-        <h2>Challenges</h2>
-        <p>${project.challenges}</p>
-      </div>
-      <div class="case-section" id="result">
-        <h2>Result</h2>
-        <p>${project.result}</p>
-      </div>
-      <div class="case-section" id="learned">
-        <h2>What I Learned</h2>
-        <p>${project.learned}</p>
-      </div>
+function repoLinks(p) {
+  if (!p.repo) return "Private";
+  const main = `<a href="${p.repo}" target="_blank" rel="noopener">${p.repoFrontend ? "Backend" : "View source"} ↗</a>`;
+  const front = p.repoFrontend ? ` · <a href="${p.repoFrontend}" target="_blank" rel="noopener">Frontend ↗</a>` : "";
+  return main + front;
+}
 
-      <div class="case-nav-links mono">
-        ${prev ? `<a href="/projects/${prev.slug}/">← ${prev.title}</a>` : "<span></span>"}
-        ${next ? `<a href="/projects/${next.slug}/">${next.title} →</a>` : "<span></span>"}
+function partBody(id, p) {
+  if (id !== "architecture") return `<p>${p[id]}</p>`;
+  const flow = p.architecture.map((n) => `<span>${n}</span>`).join("<i>→</i>");
+  return `<div class="flow" role="img" aria-label="Architecture: ${p.architecture.join(", then ")}">${flow}</div><p>${p.architectureNote}</p>`;
+}
+
+export function renderCaseStudy(p, { prev, next }) {
+  return `<div class="wrap case">
+    <a class="back-link" href="/#work">${icons.arrowRight} Back to work</a>
+    <p class="eyebrow">${p.id} · ${p.category}</p>
+    <h1>${p.title}</h1>
+    ${p.badge ? `<span class="award">${icons.star}Best Project of the Academic Year</span>` : ""}
+    <p class="lede" style="margin-top:20px">${p.summary}</p>
+    <div class="case-cover"><img src="/assets/img/covers/${p.slug}.jpg" alt="Illustrative mock-up of ${p.title}" width="1200" height="750" /></div>
+    <dl class="facts">
+      <div class="b"><dt>Category</dt><dd>${p.category}</dd></div>
+      <div class="b"><dt>Stack</dt><dd><div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div></dd></div>
+      <div class="b"><dt>Repository</dt><dd>${repoLinks(p)}</dd></div>
+    </dl>
+    <div class="case-body">
+      <nav class="toc" aria-label="Case study sections">${parts.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>
+      <div>
+        ${parts.map(([id, label]) => `<div class="part" id="${id}"><h2>${label}</h2>${partBody(id, p)}</div>`).join("")}
+        <div class="pager">
+          ${prev ? `<a href="/projects/${prev.slug}/"><small>← Previous</small><b>${prev.title}</b></a>` : ""}
+          ${next ? `<a class="next" href="/projects/${next.slug}/"><small>Next →</small><b>${next.title}</b></a>` : ""}
+        </div>
       </div>
     </div>
   </div>`;

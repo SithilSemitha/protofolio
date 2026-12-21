@@ -1,29 +1,19 @@
-import { experience } from "../../data/experience.mjs";
+import { experience, leadership } from "../../data/experience.mjs";
 
 export function renderExperience() {
-  return `<section class="section" id="experience">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">06 / EXPERIENCE</p>
-        <h2 class="section-title">WHERE I'VE <em>WORKED.</em></h2>
-      </div>
-      <div class="timeline">
-        ${experience
-          .map(
-            (e) => `<div class="timeline-item reveal">
-          <div class="timeline-head">
-            <div>
-              <div class="timeline-role">${e.role}</div>
-              <div class="timeline-org">${e.org}</div>
-            </div>
-            <div class="timeline-meta">${e.period.toUpperCase()}<br />${e.type.toUpperCase()}</div>
-          </div>
-          <ul class="timeline-points">
-            ${e.points.map((pt) => `<li>${pt}</li>`).join("")}
-          </ul>
-        </div>`
-          )
-          .join("")}
+  return `<section id="experience">
+    <div class="wrap">
+      <p class="eyebrow rv">Experience</p>
+      <h2 class="rv">Where I've been <span class="serif">putting it to work.</span></h2>
+      <div class="xp">
+        ${experience.map((x) => `<div class="b rv">
+          <div class="role"><div><b>${x.role}</b><p>${x.org} · ${x.type}</p></div><small>${x.period}</small></div>
+          <ul>${x.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+        </div>`).join("")}
+        <div class="b rv">
+          <h3>Leadership &amp; community</h3>
+          ${leadership.map((l) => `<div class="org"><b>${l.org}</b><p>${l.focus}</p></div>`).join("")}
+        </div>
       </div>
     </div>
   </section>`;
