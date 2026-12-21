@@ -38,7 +38,7 @@ export function renderHead({ title, description, path = "/", ogImage = "/assets/
 export function renderNav() {
   return `<a class="skip-link" href="#main">Skip to content</a>
   <nav class="pill" aria-label="Primary">
-    <a href="/" class="logo"><img src="/assets/img/avatar.jpg" alt="" width="30" height="30" />${site.shortName}</a>
+    <a href="/" class="logo"><span class="logo-mark" aria-hidden="true"></span>${site.shortName}</a>
     ${site.nav.map((n) => `<a class="l" href="${n.href}">${n.label}</a>`).join("")}
     <a class="cta" href="/#contact">Let's talk</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">${icons.menu}</button>
@@ -66,7 +66,7 @@ export function page({ head, body }) {
 <html lang="en">
 ${head}
 <body>
-<div class="glow" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
 ${renderNav()}
 <main id="main">
 ${body}
