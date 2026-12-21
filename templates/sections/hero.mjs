@@ -1,58 +1,45 @@
 import { site } from "../../data/site.mjs";
+import { experience } from "../../data/experience.mjs";
+import { academicRecord } from "../../data/education.mjs";
+import { projects } from "../../data/projects.mjs";
 import { icons } from "../icons.mjs";
 
 export function renderHero() {
-  return `<section class="hero" id="home">
-    <div class="hero-grid">
-      <div>
-        <p class="hero-label mono">// SOFTWARE ENGINEER · AI BUILDER · CS UNDERGRADUATE</p>
-        <h1 class="hero-title">I BUILD<br />SOFTWARE<br /><span class="accent">THAT THINKS.</span></h1>
-        <p class="hero-sub">
-          Computer Science undergraduate specializing in <strong>Applied AI</strong>,
-          full-stack development, and intelligent software systems.
-        </p>
-        <dl class="hero-meta">
-          <div><dt>LOCATION</dt><dd>${site.location.toUpperCase()}</dd></div>
-          <div><dt>DISCIPLINE</dt><dd>${site.discipline.toUpperCase()}</dd></div>
-          <div><dt>SPECIALIZATION</dt><dd>${site.specialization.toUpperCase()}</dd></div>
-          <div><dt>STATUS</dt><dd>${site.status.toUpperCase()}</dd></div>
-        </dl>
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-fill">View Work ${icons.arrowRight}</a>
-          <a href="${site.cvUrl}" target="_blank" rel="noopener" class="btn btn-outline">Download CV ${icons.arrowDown}</a>
-        </div>
+  const now = experience[0];
+  const y1 = academicRecord[0];
+  return `<div class="wrap hero" id="home">
+    <div>
+      <span class="badge rv"><span class="dot" aria-hidden="true"></span>${now.role} @ ${now.org}</span>
+      <h1 class="rv">Building software<br />that <span class="serif">thinks.</span></h1>
+      <p class="lede rv">I'm <b>${site.name}</b> — a ${site.discipline} undergraduate in ${site.specialization} from ${site.location}, building LLM-powered tools, RAG systems and full-stack products end to end.</p>
+      <div class="ctas rv">
+        <a class="btn btn-p" href="#work">View my work ${icons.arrowRight}</a>
+        <a class="btn btn-g" href="${site.cvUrl}" target="_blank" rel="noopener">Download CV</a>
       </div>
-
-      <div class="hero-side">
-        <div class="hero-profile reveal">
-          <div class="hero-avatar-wrap">
-            <img class="hero-avatar" src="/assets/img/profile.png" alt="Photo of Sithil Semitha" width="104" height="104" loading="eager" />
-          </div>
-          <div class="hero-profile-body">
-            <div class="hero-profile-name mono">SITHIL SEMITHA</div>
-            <div class="hero-profile-links">
-              <a href="${site.github}" target="_blank" rel="noopener" aria-label="GitHub">${icons.github}</a>
-              <a href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${icons.linkedin}</a>
-              <a href="mailto:${site.email}" aria-label="Email">${icons.mail}</a>
-              <a href="${site.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icons.instagram}</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="terminal reveal" role="img" aria-label="System initialization terminal showing core module, database, API layer, AI engine, and vector search all reporting OK, ending in SYSTEM READY.">
-          <div class="terminal-bar">
-            <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-            <span class="terminal-title mono">system.init — sithil</span>
-          </div>
-          <div class="terminal-body" id="termBody" aria-hidden="true"></div>
-          <div class="terminal-nodes">
-            <div class="terminal-node"><span class="val">04</span><span class="lbl">PROJECTS</span></div>
-            <div class="terminal-node"><span class="val">03</span><span class="lbl">YEARS CS</span></div>
-            <div class="terminal-node"><span class="val">06</span><span class="lbl">CREDENTIALS</span></div>
-          </div>
-        </div>
+      <div class="stats rv">
+        <div><b>${y1.gpa}</b><span>GPA · ${y1.year}</span></div>
+        <div><b>${y1.rank}</b><span>Batch rank · ${y1.year}</span></div>
+        <div><b>${projects.length}</b><span>Featured projects</span></div>
       </div>
     </div>
-    <a href="#about" class="hero-scroll mono">SCROLL TO EXPLORE</a>
-  </section>`;
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="orbit"><span class="planet p1"></span><span class="planet p2"></span></div>
+      <div class="rig" id="rig">
+        <div class="layer back"></div>
+        <div class="layer frame"></div>
+        <div class="layer card3d" id="card">
+          <img src="/assets/img/profile-card.jpg" alt="" width="720" height="768" fetchpriority="high" />
+          <div class="card-meta">
+            <div><strong>${site.name}</strong><small>Software &amp; AI Engineer</small></div>
+            <span class="loc mono">LK · GMT+5:30</span>
+          </div>
+        </div>
+        <div class="chip c1"><i>AI</i>LLMs · RAG · Agents</div>
+        <div class="chip c2"><i>{}</i>React · Spring Boot</div>
+        <div class="chip c3"><i>☁</i>OCI Certified</div>
+        <div class="chip c4">● ${site.status.toLowerCase()} in public</div>
+      </div>
+    </div>
+  </div>`;
 }
